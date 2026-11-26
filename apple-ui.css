@@ -2573,3 +2573,33 @@ html body #costChart .chart-axis-title { font-size: 12px; }
     z-index: 30;
   }
 }
+
+/* Match the two cost-help controls to the approved motion preview. */
+@media (prefers-reduced-motion: no-preference) {
+  html body #basisInfoButton,
+  html body .chart-help-trigger {
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease, transform 130ms cubic-bezier(.2,.8,.2,1);
+  }
+  html body #basisInfoButton:not(:disabled):active,
+  html body .chart-help-trigger:not(:disabled):active { transform: scale(.94); }
+  html body #basisDialog[open] { animation: cb-cost-help-enter 220ms cubic-bezier(.16,1,.3,1); }
+  html body #basisDialog[open]::backdrop { animation: cb-cost-help-backdrop 220ms ease-out; }
+  html body .chart-help .chart-calculation {
+    transform: translateY(8px) scale(.99);
+    transition: opacity 220ms cubic-bezier(.16,1,.3,1), transform 220ms cubic-bezier(.16,1,.3,1), visibility 0s linear 220ms;
+  }
+  html body .chart-help:hover .chart-calculation,
+  html body .chart-help-trigger:focus-visible + .chart-calculation,
+  html body .chart-help.is-open .chart-calculation {
+    transform: none;
+    transition: opacity 220ms cubic-bezier(.16,1,.3,1), transform 220ms cubic-bezier(.16,1,.3,1), visibility 0s;
+  }
+  @keyframes cb-cost-help-enter {
+    from { opacity: 0; transform: translateY(8px) scale(.99); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes cb-cost-help-backdrop {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
